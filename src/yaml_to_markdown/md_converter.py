@@ -149,6 +149,8 @@ class MDConverter:
         return rows
 
     def _process_list(self, data: list[Any]) -> str:
+        if not data:
+            return ""
         if isinstance(data[0], dict):
             return self._process_table(data)
         if isinstance(data[0], list):

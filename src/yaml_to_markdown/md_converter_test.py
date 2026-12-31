@@ -39,6 +39,14 @@ def test_process_list() -> None:
     )
 
 
+def test_empty_list_keeps_heading_and_following_sections() -> None:
+    output_writer = StringIO()
+
+    MDConverter().convert({"items": [], "next": "ok"}, output_writer)
+
+    assert output_writer.getvalue() == "## Items\n\n## Next\nok\n"
+
+
 def test_process_list_of_list() -> None:
     output_writer = StringIO()
     md_converter = MDConverter()
